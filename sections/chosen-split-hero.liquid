@@ -71,6 +71,7 @@
               (min-aspect-ratio: {{ mob_break }}/1000) 100vw, {{ mob_vh }}vh
             {%- endif -%}
           {%- endcapture -%}
+          {%- comment -%} No alt set on the image: fall back to shop name plus the section label. {%- endcomment -%}
           {%- assign cs_hero_fallback = shop.name | append: ' ' | append: block.settings.heading -%}
           {%- assign cs_hero_alt = block.settings.image.alt | default: cs_hero_fallback -%}
           {{

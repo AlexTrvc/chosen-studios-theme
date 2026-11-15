@@ -2,6 +2,7 @@
   <div class="page-width cs-teaser__grid">
     <div class="cs-teaser__media">
       {%- if section.settings.image != blank -%}
+        {%- comment -%} No alt set on the image: fall back to shop name plus the section label. {%- endcomment -%}
         {%- assign cs_teaser_fallback = shop.name | append: ' ' | append: section.settings.eyebrow -%}
         {%- assign cs_teaser_alt = section.settings.image.alt | default: cs_teaser_fallback -%}
         {{

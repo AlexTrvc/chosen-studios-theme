@@ -22,6 +22,7 @@
           <a class="cs-strip__item-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.image.alt | default: section.settings.heading | escape }}"></a>
         {%- endif -%}
         {%- if block.settings.image != blank -%}
+          {%- comment -%} No alt set on the image: fall back to shop name plus the section label. {%- endcomment -%}
           {%- assign cs_strip_fallback = shop.name | append: ' ' | append: section.settings.eyebrow -%}
           {%- assign cs_strip_alt = block.settings.image.alt | default: cs_strip_fallback -%}
           {{

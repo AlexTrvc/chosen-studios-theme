@@ -22,6 +22,7 @@
             {%- if block.settings.image != blank -%}
               {%- assign focus = block.settings.focus_x | default: 50 -%}
               {%- capture focus_style -%}object-position: {{ focus }}% 78%;{%- endcapture -%}
+              {%- comment -%} No alt set on the image: fall back to shop name plus the section label. {%- endcomment -%}
               {%- assign cs_duo_fallback = shop.name | append: ' ' | append: section.settings.eyebrow | append: ' ' | append: block.settings.title -%}
               {%- assign cs_duo_alt = block.settings.image.alt | default: cs_duo_fallback -%}
               {{
