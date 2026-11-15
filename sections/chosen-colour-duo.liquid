@@ -22,10 +22,12 @@
             {%- if block.settings.image != blank -%}
               {%- assign focus = block.settings.focus_x | default: 50 -%}
               {%- capture focus_style -%}object-position: {{ focus }}% 78%;{%- endcapture -%}
+              {%- assign cs_duo_alt = shop.name | append: ' ' | append: section.settings.eyebrow | append: ' ' | append: block.settings.title -%}
               {{
                 block.settings.image
                 | image_url: width: 1400
                 | image_tag:
+                  alt: block.settings.image.alt | default: cs_duo_alt,
                   widths: '400, 600, 800, 1100, 1400',
                   sizes: '50vw',
                   loading: 'lazy',

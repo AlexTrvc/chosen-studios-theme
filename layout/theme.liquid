@@ -31,8 +31,10 @@
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+    {%- comment -%} Pages without their own description (e.g. /collections/all) fall back to the shop description. {%- endcomment -%}
+    {%- assign cs_meta_description = page_description | default: shop.description -%}
+    {% if cs_meta_description != blank %}
+      <meta name="description" content="{{ cs_meta_description | escape }}">
     {% endif %}
 
     {% render 'meta-tags' %}

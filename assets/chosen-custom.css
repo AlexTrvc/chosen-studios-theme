@@ -1200,3 +1200,21 @@ body:has(.chosen-split-section):not(.chosen-mega-open) .header__heading-logo {
   filter: grayscale(1);
   opacity: 0.75;
 }
+
+/* Phone: the title sat flush against the gallery at body size. Give it air and
+   make the product name the clear first read; price stays one step quieter. */
+@media screen and (max-width: 749px) {
+  .product .product__info-wrapper {
+    padding-top: 2.4rem;
+  }
+
+  .product .product__title,
+  .product .product__title h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .product .product__info-container > div[id^='price-'] {
+    margin-top: 0.4rem;
+  }
+}

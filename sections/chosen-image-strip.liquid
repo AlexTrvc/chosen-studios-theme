@@ -22,10 +22,12 @@
           <a class="cs-strip__item-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.image.alt | default: section.settings.heading | escape }}"></a>
         {%- endif -%}
         {%- if block.settings.image != blank -%}
+          {%- assign cs_strip_alt = shop.name | append: ' ' | append: section.settings.eyebrow -%}
           {{
             block.settings.image
             | image_url: width: 1200
             | image_tag:
+              alt: block.settings.image.alt | default: cs_strip_alt,
               widths: '400, 600, 800, 1200',
               sizes: '(min-width: 750px) 25vw, 50vw',
               loading: 'lazy',
