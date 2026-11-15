@@ -71,10 +71,13 @@
               (min-aspect-ratio: {{ mob_break }}/1000) 100vw, {{ mob_vh }}vh
             {%- endif -%}
           {%- endcapture -%}
+          {%- assign cs_hero_fallback = shop.name | append: ' ' | append: block.settings.heading -%}
+          {%- assign cs_hero_alt = block.settings.image.alt | default: cs_hero_fallback -%}
           {{
             block.settings.image
             | image_url: width: 3000
             | image_tag:
+              alt: cs_hero_alt,
               class: 'chosen-split__asset',
               loading: 'eager',
               fetchpriority: 'high',

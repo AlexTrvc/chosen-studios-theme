@@ -2,12 +2,13 @@
   <div class="page-width cs-teaser__grid">
     <div class="cs-teaser__media">
       {%- if section.settings.image != blank -%}
-        {%- assign cs_teaser_alt = shop.name | append: ' ' | append: section.settings.eyebrow -%}
+        {%- assign cs_teaser_fallback = shop.name | append: ' ' | append: section.settings.eyebrow -%}
+        {%- assign cs_teaser_alt = section.settings.image.alt | default: cs_teaser_fallback -%}
         {{
           section.settings.image
           | image_url: width: 1600
           | image_tag:
-            alt: section.settings.image.alt | default: cs_teaser_alt,
+            alt: cs_teaser_alt,
             widths: '500, 800, 1100, 1600',
             sizes: '(min-width: 750px) 50vw, 100vw',
             loading: 'lazy',
