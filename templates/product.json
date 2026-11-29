@@ -52,7 +52,7 @@
           "settings": {
             "layout": "vertical",
             "icon_1": "truck",
-            "heading_1": "Free shipping from CHF 158",
+            "heading_1": "Free shipping until 24 December",
             "icon_2": "return",
             "heading_2": "14-day returns",
             "icon_3": "shirt",
@@ -91,8 +91,22 @@
           "settings": {
             "heading": "Shipping",
             "icon": "none",
-            "content": "<p>We ship within Switzerland and Liechtenstein for CHF 8.90. Orders from CHF 158 ship free.</p><p>Orders are dispatched within 1 to 3 working days and delivered by Swiss Post, usually within 2 to 3 working days after dispatch.</p>",
+            "content": "<p>Free shipping within Switzerland and Liechtenstein until 24 December. From 25 December, shipping is CHF 8.90, free from CHF 158.</p><p>Orders are dispatched within 1 to 3 working days and delivered by Swiss Post, usually within 2 to 3 working days after dispatch.</p>",
             "page": ""
+          }
+        },
+        "ship_note_price": {
+          "type": "text",
+          "settings": {
+            "text": "Free shipping until 24 December.",
+            "text_style": "body"
+          }
+        },
+        "ship_note_buy": {
+          "type": "text",
+          "settings": {
+            "text": "Free shipping in Switzerland and Liechtenstein. Ships within 1–3 days.",
+            "text_style": "body"
           }
         }
       },
@@ -100,9 +114,11 @@
         "custom_liquid_V3MPtR",
         "title",
         "price",
+        "ship_note_price",
         "intro",
         "variant_picker",
         "buy_buttons",
+        "ship_note_buy",
         "icons",
         "size_details",
         "collapsible_tab_rMLW8w",
