@@ -1393,3 +1393,19 @@ product-info[data-size-pending] .product-form__input--pill input[type='radio'].d
 .rte .cs-doc .cs-doc__main .cs-size thead th {
   vertical-align: top;
 }
+
+/* Phones: keeps long German column names such as "Schulterbreite" apart. */
+@media screen and (max-width: 749px) {
+  .product .product__accordion .accordion__content .cs-size thead th {
+    padding-right: 0.2rem;
+    padding-left: 0.2rem;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .product .product__accordion .accordion__content .cs-size tbody th,
+  .product .product__accordion .accordion__content .cs-size tbody td {
+    padding-right: 0.2rem;
+    padding-left: 0.2rem;
+  }
+}
