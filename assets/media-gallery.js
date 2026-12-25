@@ -10,6 +10,7 @@ if (!customElements.get('media-gallery')) {
           thumbnails: this.querySelector('[id^="GalleryThumbnails"]'),
         };
         this.mql = window.matchMedia('(min-width: 750px)');
+        this.variantMediaId = this.elements.viewer?.querySelector('[data-media-id].is-active')?.dataset.mediaId;
         if (!this.elements.thumbnails) return;
 
         this.elements.viewer.addEventListener('slideChanged', debounce(this.onSlideChanged.bind(this), 500));
@@ -36,7 +37,8 @@ if (!customElements.get('media-gallery')) {
           return;
         }
         // Size change: the photo stays the same, so don't pull the visitor away from the buy button.
-        const sameVariantMedia = prepend && activeMedia.classList.contains('is-active');
+        const sameVariantMedia = prepend && this.variantMediaId === mediaId;
+        if (prepend) this.variantMediaId = mediaId;
         this.elements.viewer.querySelectorAll('[data-media-id]').forEach((element) => {
           element.classList.remove('is-active');
         });
