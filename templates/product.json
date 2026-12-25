@@ -29,7 +29,7 @@
         "intro": {
           "type": "text",
           "settings": {
-            "text": "A heavyweight boxy hoodie, built around faith, purpose and everyday wear.",
+            "text": "445 GSM heavyweight French Terry. Raised print on chest and back. Boxy, slightly cropped fit.",
             "text_style": "body"
           }
         },
@@ -52,7 +52,7 @@
           "settings": {
             "layout": "vertical",
             "icon_1": "truck",
-            "heading_1": "Free shipping until 24 December",
+            "heading_1": "Free shipping",
             "icon_2": "return",
             "heading_2": "14-day returns",
             "icon_3": "shirt",
@@ -91,21 +91,21 @@
           "settings": {
             "heading": "Shipping",
             "icon": "none",
-            "content": "<p>Free shipping within Switzerland and Liechtenstein until 24 December. From 25 December, shipping is CHF 8.90, free from CHF 158.</p><p>Orders are dispatched within 1 to 3 working days and delivered by Swiss Post, usually within 2 to 3 working days after dispatch.</p>",
+            "content": "<p>Free shipping within Switzerland and Liechtenstein.</p><p>Orders are dispatched within 1 to 3 working days and delivered by Swiss Post, usually within 2 to 3 working days after dispatch.</p>",
             "page": ""
-          }
-        },
-        "ship_note_price": {
-          "type": "text",
-          "settings": {
-            "text": "Free shipping until 24 December.",
-            "text_style": "body"
           }
         },
         "ship_note_buy": {
           "type": "text",
           "settings": {
-            "text": "Free shipping in Switzerland and Liechtenstein. Ships within 1–3 days.",
+            "text": "Ships within 1–3 working days.",
+            "text_style": "body"
+          }
+        },
+        "fit_note": {
+          "type": "text",
+          "settings": {
+            "text": "In the photos: 180 cm wearing L (Light Grey Marl), 174 cm wearing M (Solid Black).",
             "text_style": "body"
           }
         }
@@ -114,9 +114,9 @@
         "custom_liquid_V3MPtR",
         "title",
         "price",
-        "ship_note_price",
         "intro",
         "variant_picker",
+        "fit_note",
         "buy_buttons",
         "ship_note_buy",
         "icons",

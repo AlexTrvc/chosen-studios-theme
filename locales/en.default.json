@@ -116,6 +116,9 @@
   "products": {
     "product": {
       "add_to_cart": "Add to cart",
+      "add_to_cart_short": "Add to cart",
+      "choose_size": "Choose size",
+      "free_shipping_short": "Free shipping",
       "choose_options": "Choose options",
       "choose_product_options": "Choose options for {{ product_name }}",
       "description": "Description",
@@ -188,7 +191,7 @@
       "taxes_included": "Taxes included.",
       "duties_included": "Duties included.",
       "duties_and_taxes_included": "Duties and taxes included.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> free until 24 December."
+      "shipping_policy_html": "Free <a href=\"{{ link }}\">shipping</a> in Switzerland and Liechtenstein."
     },
     "modal": {
       "label": "Media gallery"
@@ -310,8 +313,8 @@
       "taxes_included_shipping_at_checkout_without_policy": "Taxes included. Discounts and shipping calculated at checkout.",
       "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Duties included. Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
       "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Duties included. Taxes, discounts and shipping calculated at checkout.",
-      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
-      "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, discounts and shipping calculated at checkout.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Free <a href=\"{{ link }}\">shipping</a> in Switzerland and Liechtenstein.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "Free shipping in Switzerland and Liechtenstein.",
       "headings": {
         "product": "Product",
         "price": "Price",

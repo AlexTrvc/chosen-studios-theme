@@ -1,0 +1,27 @@
+{% comment %}
+  Sticky buy bar for phones, plus the "choose a size first" rule for the product page.
+  Stays hidden without JavaScript. Behaviour: assets/chosen-size-first.js, styles: assets/chosen-custom.css.
+
+  Accepts:
+  - product: {Object} product object.
+  - section_id: {String} id of the main product section.
+
+  Usage:
+  {% render 'chosen-buy-bar', product: product, section_id: section.id %}
+{% endcomment %}
+{%- assign variant = product.selected_or_first_available_variant -%}
+<chosen-buy-bar
+  class="chosen-buy-bar"
+  data-section="{{ section_id }}"
+  data-choose-size="{{ 'products.product.choose_size' | t | escape }}"
+  data-add-to-cart="{{ 'products.product.add_to_cart_short' | t | escape }}"
+  hidden
+>
+  <div class="chosen-buy-bar__info">
+    <span class="chosen-buy-bar__price" data-price>{{ variant.price | money_without_trailing_zeros | strip_html }}</span>
+    <span class="chosen-buy-bar__note" data-shipping>{{ 'products.product.free_shipping_short' | t }}</span>
+    <span class="chosen-buy-bar__note" data-variant hidden>{{ variant.title }}</span>
+  </div>
+  <button type="button" class="chosen-buy-bar__button">{{ 'products.product.choose_size' | t }}</button>
+</chosen-buy-bar>
+<script src="{{ 'chosen-size-first.js' | asset_url }}" defer="defer"></script>
