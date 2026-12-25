@@ -35,6 +35,8 @@ if (!customElements.get('media-gallery')) {
         if (!activeMedia) {
           return;
         }
+        // Size change: the photo stays the same, so don't pull the visitor away from the buy button.
+        const sameVariantMedia = prepend && activeMedia.classList.contains('is-active');
         this.elements.viewer.querySelectorAll('[data-media-id]').forEach((element) => {
           element.classList.remove('is-active');
         });
@@ -57,6 +59,7 @@ if (!customElements.get('media-gallery')) {
             activeMedia.parentElement.scrollTo({ left: activeMedia.offsetLeft });
           }
           const activeMediaRect = activeMedia.getBoundingClientRect();
+          if (sameVariantMedia) return;
           // Don't scroll if the image is already in view
           if (activeMediaRect.top > -0.5) return;
           const top = activeMediaRect.top + window.scrollY;
