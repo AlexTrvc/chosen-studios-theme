@@ -97,6 +97,8 @@
                   >
                     {{- block.settings.text -}}
                   </p>
+                {%- when 'fit_note' -%}
+                  {% render 'chosen-fit-note', product: product, block: block %}
                 {%- when 'title' -%}
                   <div class="product__title" {{ block.shopify_attributes }}>
                     <h1>{{ product.title | escape }}</h1>
@@ -761,6 +763,57 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "fit_note",
+      "name": "Size help",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Photo 1"
+        },
+        {
+          "type": "text",
+          "id": "colour_1",
+          "label": "Colour (exactly as in the variant)",
+          "default": "Solid Black"
+        },
+        {
+          "type": "text",
+          "id": "height_1",
+          "label": "Height in cm",
+          "default": "174"
+        },
+        {
+          "type": "text",
+          "id": "size_1",
+          "label": "Size worn",
+          "default": "M"
+        },
+        {
+          "type": "header",
+          "content": "Photo 2"
+        },
+        {
+          "type": "text",
+          "id": "colour_2",
+          "label": "Colour (exactly as in the variant)",
+          "default": "Light Grey Marl"
+        },
+        {
+          "type": "text",
+          "id": "height_2",
+          "label": "Height in cm",
+          "default": "180"
+        },
+        {
+          "type": "text",
+          "id": "size_2",
+          "label": "Size worn",
+          "default": "L"
+        }
+      ]
     },
     {
       "type": "text",

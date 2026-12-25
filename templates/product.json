@@ -103,10 +103,14 @@
           }
         },
         "fit_note": {
-          "type": "text",
+          "type": "fit_note",
           "settings": {
-            "text": "In the photos: 180 cm wearing L (Light Grey Marl), 174 cm wearing M (Solid Black).",
-            "text_style": "body"
+            "colour_1": "Solid Black",
+            "height_1": "174",
+            "size_1": "M",
+            "colour_2": "Light Grey Marl",
+            "height_2": "180",
+            "size_2": "L"
           }
         }
       },

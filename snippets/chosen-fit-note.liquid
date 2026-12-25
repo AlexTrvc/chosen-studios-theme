@@ -1,0 +1,49 @@
+{% comment %}
+  Size help under the size picker: general advice, who wears which size in the photo of the
+  selected colour, and a link that opens the size chart on the same page.
+  Behaviour: assets/chosen-fit-note.js, styles: assets/chosen-custom.css.
+
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} the "fit_note" block (colour, height and size per line).
+
+  Usage:
+  {% render 'chosen-fit-note', product: product, block: block %}
+{% endcomment %}
+{%- liquid
+  assign colour_option = product.options_with_values.first
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'colour' or option_name == 'color' or option_name == 'farbe'
+      assign colour_option = option
+    endif
+  endfor
+-%}
+<chosen-fit-note class="product__text chosen-fit-note" data-option="option{{ colour_option.position }}" {{ block.shopify_attributes }}>
+  <span class="chosen-fit-note__line">{{ 'products.product.fit_advice' | t }}</span>
+  {%- for i in (1..2) -%}
+    {%- liquid
+      assign colour_key = 'colour_' | append: i
+      assign height_key = 'height_' | append: i
+      assign size_key = 'size_' | append: i
+      assign colour = block.settings[colour_key]
+      assign height = block.settings[height_key]
+      assign size = block.settings[size_key]
+    -%}
+    {%- if colour != blank and height != blank and size != blank -%}
+      <span
+        class="chosen-fit-note__line"
+        data-colour="{{ colour | escape }}"
+        {% if colour != colour_option.selected_value %}
+          hidden
+        {% endif %}
+      >
+        {{- 'products.product.fit_photo' | t: height: height, size: size -}}
+      </span>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if pages['size-guide'].url != blank -%}
+    <a class="chosen-fit-note__link" href="{{ pages['size-guide'].url }}">{{ 'products.product.size_chart' | t }}</a>
+  {%- endif -%}
+</chosen-fit-note>
+<script src="{{ 'chosen-fit-note.js' | asset_url }}" defer="defer"></script>

@@ -1336,3 +1336,60 @@ product-info[data-size-pending] .product-form__input--pill input[type='radio'].d
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------
+   Size help under the size picker, and the measuring drawing
+   with its A–D keys in the size chart.
+   --------------------------------------------------------- */
+.chosen-fit-note,
+.chosen-fit-note__line:not([hidden]) {
+  display: block;
+}
+
+.chosen-fit-note__link {
+  display: inline-block;
+  padding: 0.4rem 0;
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.chosen-fit-note__link:hover {
+  text-decoration-thickness: 0.2rem;
+}
+
+/* Keeps the opened size chart clear of the sticky header. */
+.product .product__accordion details {
+  scroll-margin-top: calc(var(--header-height, 10rem) + 1.6rem);
+}
+
+.rte img.cs-size-drawing {
+  display: block;
+  width: 100%;
+  max-width: 56rem;
+  height: auto;
+  margin: 0 0 2.4rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cs-size .cs-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+  background: #121212;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.rte .cs-doc .cs-doc__main .cs-size thead th {
+  vertical-align: top;
+}
