@@ -1,0 +1,75 @@
+{%- comment -%}
+  Our Story page. The text comes from the page itself (admin, including its translation).
+  The photos come from the blocks below: each <figure> in the page text is replaced, in order,
+  by the block with the same number, so pictures can be swapped in the theme editor.
+{%- endcomment -%}
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+<div class="page-width page-width--narrow cs-story-page">
+  <h1 class="main-page-title page-title h0">{{ page.title | escape }}</h1>
+  <div class="rte">
+    {%- assign cs_story_parts = page.content | split: '<figure' -%}
+    {%- for part in cs_story_parts -%}
+      {%- if forloop.first -%}
+        {{ part }}
+      {%- else -%}
+        {%- assign cs_story_index = forloop.index0 | minus: 1 -%}
+        {%- assign block = section.blocks[cs_story_index] -%}
+        {%- if block and block.settings.image != blank -%}
+          <figure
+            class="cs-story__media cs-story__media--block"
+            style="--cs-story-x: {{ block.settings.position_x }}%; --cs-story-y: {{ block.settings.position_y }}%;"
+            {{ block.shopify_attributes }}
+          >
+            {{
+              block.settings.image
+              | image_url: width: 2400
+              | image_tag: widths: '600, 900, 1500, 2400', sizes: '100vw', loading: 'lazy'
+            }}
+          </figure>
+          {{ part | split: '</figure>' | last }}
+        {%- else -%}
+          <figure{{ part }}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .cs-story-page {
+    padding-top: 2.1rem;
+  }
+  @media screen and (min-width: 750px) {
+    .cs-story-page {
+      padding-top: 2.8rem;
+    }
+  }
+  .rte .cs-story .cs-story__media--block img {
+    filter: none;
+    object-position: 50% var(--cs-story-y, 50%);
+  }
+  @media screen and (max-width: 749px) {
+    .rte .cs-story .cs-story__media--block img {
+      object-position: var(--cs-story-x, 50%) 50%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Our Story",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "range", "id": "position_x", "label": "Horizontal crop on phones", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "position_y", "label": "Vertical crop on desktop", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,11 +1,39 @@
 {
   "sections": {
     "main": {
-      "type": "main-page",
-      "settings": {
-        "padding_top": 28,
-        "padding_bottom": 0
-      }
+      "type": "chosen-story-page",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/story-faith-harbour-sky.jpg",
+            "position_x": 55,
+            "position_y": 35
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/story-culture-motorbikes-harbour.jpg",
+            "position_x": 45,
+            "position_y": 40
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/story-community-car-park.jpg",
+            "position_x": 40,
+            "position_y": 30
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3"
+      ],
+      "settings": {}
     },
     "statement": {
       "type": "chosen-story-statement",
