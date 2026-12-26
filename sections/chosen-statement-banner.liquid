@@ -11,7 +11,7 @@
       </p>
     {%- endif -%}
     {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-      <a class="cs-statement__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      <a class="cs-statement__button" href="{% render 'chosen-local-url', url: section.settings.button_link %}">{{ section.settings.button_label | escape }}</a>
     {%- endif -%}
   </div>
 </section>

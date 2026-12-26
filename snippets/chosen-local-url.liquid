@@ -1,0 +1,16 @@
+{%- comment -%}
+  Keeps visitors in their language: links typed as "/pages/..." in the theme settings
+  get the language prefix (e.g. "/de"). Everything else is printed unchanged.
+  Accepts: url
+{%- endcomment -%}
+{%- liquid
+  assign cs_root = request.locale.root_url
+  assign cs_first = url | slice: 0, 1
+  assign cs_prefix = cs_root | append: '/'
+  assign cs_start = url | slice: 0, cs_prefix.size
+  if cs_root != '/' and cs_first == '/' and cs_start != cs_prefix and url != cs_root
+    echo cs_root | append: url
+  else
+    echo url
+  endif
+-%}

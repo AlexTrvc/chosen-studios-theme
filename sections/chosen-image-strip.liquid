@@ -10,7 +10,7 @@
         {%- endif -%}
       </div>
       {%- if section.settings.link_label != blank and section.settings.link != blank -%}
-        <a class="cs-strip__link" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }}</a>
+        <a class="cs-strip__link" href="{% render 'chosen-local-url', url: section.settings.link %}">{{ section.settings.link_label | escape }}</a>
       {%- endif -%}
     </div>
   </div>
@@ -19,7 +19,7 @@
     {%- for block in section.blocks -%}
       <figure class="cs-strip__item" {{ block.shopify_attributes }}>
         {%- if block.settings.link != blank -%}
-          <a class="cs-strip__item-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.image.alt | default: section.settings.heading | escape }}"></a>
+          <a class="cs-strip__item-link" href="{% render 'chosen-local-url', url: block.settings.link %}" aria-label="{{ block.settings.image.alt | default: section.settings.heading | escape }}"></a>
         {%- endif -%}
         {%- if block.settings.image != blank -%}
           {%- comment -%} No alt set on the image: fall back to shop name plus the section label. {%- endcomment -%}

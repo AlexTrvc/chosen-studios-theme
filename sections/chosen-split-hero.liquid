@@ -121,7 +121,7 @@
             <a
               class="chosen-split__button"
               {% if block.settings.button_link != blank %}
-                href="{{ block.settings.button_link }}"
+                href="{% render 'chosen-local-url', url: block.settings.button_link %}"
               {% else %}
                 role="link" aria-disabled="true"
               {% endif %}
@@ -144,7 +144,7 @@
               <a
                 class="chosen-split__button"
                 {% if block.settings.button_link_2 != blank %}
-                  href="{{ block.settings.button_link_2 }}"
+                  href="{% render 'chosen-local-url', url: block.settings.button_link_2 %}"
                 {% else %}
                   role="link" aria-disabled="true"
                 {% endif %}

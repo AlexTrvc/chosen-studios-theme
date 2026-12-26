@@ -332,8 +332,7 @@
                       {%- endif -%}
                     {%- endfor -%}
                     <span class="card__swatch-count">
-                      {{- swatch_option.values.size }}
-                      {% if swatch_option.values.size == 1 %}Colour{% else %}Colours{% endif -%}
+                      {{- 'products.product.colour_count' | t: count: swatch_option.values.size -}}
                     </span>
                   </div>
                 {%- endif -%}
