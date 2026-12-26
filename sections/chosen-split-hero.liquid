@@ -220,6 +220,7 @@
   }
   /* Gradient: darken only behind the header and behind the text, so the photo stays bright. */
   #ChosenSplit-{{ section.id }} .chosen-split__overlay--gradient {
+    display: block; /* Dawn hides empty divs */
     background:
       linear-gradient(to bottom, rgb(0 0 0 / .95), rgb(0 0 0 / .7) 11%, transparent 30%),
       linear-gradient(75deg, var(--chosen-split-overlay), transparent 48%);
