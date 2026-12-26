@@ -1,0 +1,192 @@
+{%- comment -%}
+  Lookbook page. Every photo is a block, so pictures can be swapped in the theme editor.
+  Text lives in the locale files (sections.lookbook).
+{%- endcomment -%}
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{%- assign cs_lb_product = section.settings.product -%}
+<div class="page-width page-width--narrow" style="padding-top: 28px;">
+  <h1 class="main-page-title page-title h0 cs-lb-page-title">{{ page.title | escape }}</h1>
+  <div class="rte">
+    <div class="cs-lb">
+      <div class="cs-lb__head">
+        <p class="cs-lb__title">{{ section.settings.title | escape }}</p>
+        <p class="cs-lb__intro">{{ 'sections.lookbook.intro' | t }}</p>
+      </div>
+      <div class="cs-lb__grid">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign cs_lb_url = cs_lb_product.url
+            assign cs_lb_label = 'sections.lookbook.shop' | t
+            if block.settings.colour != 'both'
+              for variant in cs_lb_product.variants
+                if variant.options contains block.settings.colour
+                  assign cs_lb_url = variant.url
+                  break
+                endif
+              endfor
+              assign cs_lb_label = 'sections.lookbook.shop_colour' | t: colour: block.settings.colour
+            endif
+            assign cs_lb_widths = '500, 800, 1100'
+            assign cs_lb_sizes = '(min-width: 750px) 25vw, 50vw'
+            assign cs_lb_loading = 'lazy'
+            if block.settings.size != 'small'
+              assign cs_lb_widths = '800, 1200, 1800'
+              assign cs_lb_sizes = '(min-width: 750px) 50vw, 100vw'
+            endif
+            if forloop.first
+              assign cs_lb_loading = 'eager'
+            endif
+          -%}
+          <figure
+            class="cs-lb__item cs-lb__item--{{ block.settings.size }}{% if block.settings.later %} cs-lb__item--later{% endif %}"
+            style="--cs-lb-y: {{ block.settings.position }}%;"
+            {{ block.shopify_attributes }}
+          >
+            <a class="cs-lb__link" href="{{ cs_lb_url }}" aria-label="{{ cs_lb_label | escape }}">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 1800
+                  | image_tag: widths: cs_lb_widths, sizes: cs_lb_sizes, loading: cs_lb_loading
+                }}
+              {%- endif -%}
+            </a>
+          </figure>
+        {%- endfor -%}
+      </div>
+      <div class="cs-lb__outro">
+        <p class="cs-lb__statement">You are here for a reason.<br>You are Chosen.</p>
+        <a class="cs-lb__button" href="{{ cs_lb_product.url }}">{{ 'sections.lookbook.shop' | t }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .main-page-title.cs-lb-page-title { margin-bottom:2rem; font-size:1.2rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; line-height:1.4; color:rgba(var(--color-foreground),.6) }
+  .rte .cs-lb { --cs-gutter:2.4rem }
+  @media screen and (min-width:750px) {
+    .rte .cs-lb { --cs-gutter:3.2rem }
+  }
+  @media screen and (min-width:990px) {
+    .rte .cs-lb { --cs-gutter:4rem }
+  }
+  .rte .cs-lb__head { margin:0 0 4rem }
+  .rte .cs-lb__title { margin:0; font-family:var(--font-heading-family); font-size:clamp(4.4rem,9vw,11.2rem); font-weight:700; line-height:.92; letter-spacing:-.03em; color:rgb(var(--color-foreground)) }
+  .rte .cs-lb__intro { max-width:44rem; margin:1.6rem 0 0; font-size:1.5rem; line-height:1.6; color:rgba(var(--color-foreground),.7) }
+  .rte .cs-lb__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; grid-auto-flow:dense; gap:.4rem; margin:0 calc(var(--cs-gutter) * -1) }
+  @media screen and (min-width:750px) {
+    .rte .cs-lb__grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem }
+  }
+  .rte .cs-lb__item { position:relative; overflow:hidden; aspect-ratio:4/5; margin:0; background:rgba(var(--color-foreground),.06) }
+  .rte .cs-lb__item--big { grid-column:span 2; grid-row:span 2; aspect-ratio:auto }
+  .rte .cs-lb__item--wide { grid-column:span 2; aspect-ratio:auto }
+  .rte .cs-lb__item img { position:absolute; inset:0; display:block; width:100%; height:100%; max-width:none; margin:0; border:0; border-radius:0; box-shadow:none; object-fit:cover; object-position:50% var(--cs-lb-y,50%); transition:transform .7s var(--chosen-ease,cubic-bezier(.16,1,.3,1)) }
+  .rte a.cs-lb__link { position:absolute; inset:0; display:block; text-decoration:none }
+  .rte a.cs-lb__link:focus-visible { outline:.2rem solid rgb(var(--color-foreground)); outline-offset:-.2rem }
+  @media screen and (max-width:749px) {
+    .rte .cs-lb__item--later { order:1 }
+  }
+  @media (hover:hover) {
+    .rte .cs-lb__item:hover img { transform:scale(1.03) }
+  }
+  .rte .cs-lb__outro { margin:8rem 0 2.4rem }
+  @media screen and (min-width:990px) {
+    .rte .cs-lb__outro { margin-top:12rem }
+  }
+  .rte .cs-lb__statement { margin:0; font-size:clamp(2.6rem,4vw,4.4rem); font-weight:700; line-height:1.12; letter-spacing:-.01em; color:rgb(var(--color-foreground)) }
+  .rte a.cs-lb__button { display:inline-flex; align-items:center; justify-content:center; min-height:5.2rem; margin-top:3.2rem; padding:0 3.2rem; background:#121212; color:#fff; font-size:1.2rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; transition:opacity .24s ease }
+  .rte a.cs-lb__button:hover { color:#fff; opacity:.86 }
+  @media (prefers-reduced-motion:reduce) { .rte .cs-lb__item img { transition:none }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Lookbook",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "DROP 01"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "wide",
+              "label": "Wide"
+            },
+            {
+              "value": "big",
+              "label": "Big"
+            }
+          ],
+          "default": "small"
+        },
+        {
+          "type": "select",
+          "id": "colour",
+          "label": "Hoodie colour (link)",
+          "options": [
+            {
+              "value": "both",
+              "label": "Both"
+            },
+            {
+              "value": "Solid Black",
+              "label": "Solid Black"
+            },
+            {
+              "value": "Light Grey Marl",
+              "label": "Light Grey Marl"
+            }
+          ],
+          "default": "both"
+        },
+        {
+          "type": "range",
+          "id": "position",
+          "label": "Vertical crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "checkbox",
+          "id": "later",
+          "label": "Show further down on phones",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

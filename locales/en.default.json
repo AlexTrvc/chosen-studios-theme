@@ -282,6 +282,11 @@
     }
   },
   "sections": {
+    "lookbook": {
+      "intro": "Day and night. Two colours. The Signature Hoodie in Solid Black and Light Grey Marl.",
+      "shop": "Shop the Signature Hoodie",
+      "shop_colour": "Shop the Signature Hoodie in {{ colour }}"
+    },
     "announcements": {
       "previous_announcement": "Previous announcement",
       "next_announcement": "Next announcement",

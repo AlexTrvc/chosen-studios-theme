@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "main": {
+      "type": "chosen-lookbook",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/signature-hoodie-solid-black-harbour.jpg",
+            "size": "big",
+            "colour": "Solid Black",
+            "position": 80,
+            "later": false
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-grey-kitchen.jpg",
+            "size": "small",
+            "colour": "Light Grey Marl",
+            "position": 50,
+            "later": false
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/signature-hoodie-light-grey-marl-harbour.jpg",
+            "size": "small",
+            "colour": "Light Grey Marl",
+            "position": 80,
+            "later": false
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/story-harbour-motorbike.jpg",
+            "size": "wide",
+            "colour": "Solid Black",
+            "position": 68,
+            "later": false
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-grey-back-print-harbour.jpg",
+            "size": "wide",
+            "colour": "Light Grey Marl",
+            "position": 74,
+            "later": true
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/hero-harbour-desktop.jpg",
+            "size": "wide",
+            "colour": "Solid Black",
+            "position": 50,
+            "later": true
+          }
+        },
+        "photo_7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-black-petrol-station.jpg",
+            "size": "small",
+            "colour": "Solid Black",
+            "position": 85,
+            "later": false
+          }
+        },
+        "photo_8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-black-harbour-sun.jpg",
+            "size": "small",
+            "colour": "Solid Black",
+            "position": 50,
+            "later": false
+          }
+        },
+        "photo_9": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-both-colours-car-park.jpg",
+            "size": "big",
+            "colour": "both",
+            "position": 50,
+            "later": true
+          }
+        },
+        "photo_10": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-grey-on-car-bonnet.jpg",
+            "size": "wide",
+            "colour": "Light Grey Marl",
+            "position": 55,
+            "later": true
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "photo_7",
+        "photo_8",
+        "photo_9",
+        "photo_10"
+      ],
+      "settings": {
+        "title": "DROP 01",
+        "product": "signature-hoodie"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
