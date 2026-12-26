@@ -106,11 +106,11 @@
           "type": "fit_note",
           "settings": {
             "colour_1": "Solid Black",
-            "height_1": "174",
+            "height_1": "170",
             "size_1": "M",
             "colour_2": "Light Grey Marl",
-            "height_2": "180",
-            "size_2": "L"
+            "height_2": "174",
+            "size_2": "M"
           }
         }
       },
@@ -151,28 +151,28 @@
         "p0": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/1788644447000_R0003859.jpg",
+            "image": "shopify://shop_images/lookbook-black-petrol-station.jpg",
             "link": "/products/signature-hoodie?variant=54516626424147"
           }
         },
         "p1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/1788644284000_R0003847.jpg",
+            "image": "shopify://shop_images/lookbook-grey-back-print-harbour.jpg",
             "link": "/products/signature-hoodie?variant=54516660240723"
           }
         },
         "p2": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/1788644326000_R0003850.jpg",
+            "image": "shopify://shop_images/lookbook-black-by-car-night.jpg",
             "link": "/products/signature-hoodie?variant=54516626424147"
           }
         },
         "p3": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/1788643508000_R0003792.jpg",
+            "image": "shopify://shop_images/lookbook-both-colours-car-park-2.jpg",
             "link": "/products/signature-hoodie?variant=54516660240723"
           }
         }
@@ -185,7 +185,7 @@
       ],
       "settings": {
         "eyebrow": "Lookbook",
-        "heading": "Worn at night.",
+        "heading": "Worn day and night.",
         "link_label": "View the lookbook",
         "link": "/pages/lookbook",
         "padding_top": 80,

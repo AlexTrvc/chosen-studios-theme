@@ -104,7 +104,7 @@
               sizes: '(min-width: 750px) 1px, 100vw'
           }}
         {%- endif -%}
-        <div class="chosen-split__overlay"></div>
+        <div class="chosen-split__overlay chosen-split__overlay--{{ section.settings.overlay_style | default: 'solid' }}"></div>
       </div>
 
       <div class="chosen-split__content chosen-split__content--{{ section.settings.content_position }}">
@@ -218,6 +218,12 @@
     opacity: var(--chosen-split-overlay-opacity);
     pointer-events: none;
   }
+  /* Gradient: darken only behind the header and behind the text, so the photo stays bright. */
+  #ChosenSplit-{{ section.id }} .chosen-split__overlay--gradient {
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / .55), transparent 22%),
+      linear-gradient(75deg, var(--chosen-split-overlay), transparent 48%);
+  }
 
   #ChosenSplit-{{ section.id }} .chosen-split__content {
     position: relative;
@@ -226,6 +232,8 @@
     max-width: 460px;
   }
   #ChosenSplit-{{ section.id }} .chosen-split__content--top-left { align-self: start; justify-self: start; text-align: left; }
+  /* Bottom left on wide screens, bottom center on phones (see the media query below). */
+  #ChosenSplit-{{ section.id }} .chosen-split__content--bottom-left-center { align-self: end; justify-self: start; text-align: left; }
   #ChosenSplit-{{ section.id }} .chosen-split__content--center-left { align-self: center; justify-self: start; text-align: left; }
   #ChosenSplit-{{ section.id }} .chosen-split__content--center-center { align-self: center; justify-self: center; text-align: center; }
   #ChosenSplit-{{ section.id }} .chosen-split__content--bottom-left { align-self: end; justify-self: start; text-align: left; }
@@ -375,6 +383,11 @@
     #ChosenSplit-{{ section.id }}.chosen-split--large .chosen-split__panel { min-height: {{ section.settings.mobile_panel_height }}svh; }
     #ChosenSplit-{{ section.id }}.chosen-split--medium .chosen-split__panel { min-height: {{ section.settings.mobile_panel_height | times: 0.8 | round }}svh; }
     #ChosenSplit-{{ section.id }} .chosen-split__content { max-width: 100%; }
+    #ChosenSplit-{{ section.id }} .chosen-split__content--bottom-left-center { justify-self: center; text-align: center; }
+    #ChosenSplit-{{ section.id }} .chosen-split__content--bottom-left-center .chosen-split__buttons { justify-content: center; }
+    #ChosenSplit-{{ section.id }} .chosen-split__overlay--gradient {
+      background: linear-gradient(to bottom, rgb(0 0 0 / .55), transparent 22%, transparent 52%, var(--chosen-split-overlay));
+    }
     #ChosenSplit-{{ section.id }} .chosen-split__heading { font-size: {{ section.settings.mobile_title_size }}px; }
     #ChosenSplit-{{ section.id }} .chosen-split__button { min-height: 44px; padding: 0 20px; }
   }
@@ -418,7 +431,8 @@
         { "value": "center-left", "label": "Center left" },
         { "value": "center-center", "label": "Center" },
         { "value": "bottom-left", "label": "Bottom left" },
-        { "value": "bottom-center", "label": "Bottom center" }
+        { "value": "bottom-center", "label": "Bottom center" },
+        { "value": "bottom-left-center", "label": "Bottom left, centered on phones" }
       ],
       "default": "center-left"
     },
@@ -427,6 +441,16 @@
     { "type": "color", "id": "background_color", "label": "Background", "default": "#000000" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
     { "type": "color", "id": "overlay_color", "label": "Image overlay", "default": "#000000" },
+    {
+      "type": "select",
+      "id": "overlay_style",
+      "label": "Overlay style",
+      "options": [
+        { "value": "solid", "label": "Whole image" },
+        { "value": "gradient", "label": "Behind header and text only" }
+      ],
+      "default": "solid"
+    },
     {
       "type": "range",
       "id": "overlay_opacity",
